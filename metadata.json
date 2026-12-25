@@ -1,0 +1,6 @@
+{
+  "name": "GOOGLE MERCH — Layers that hang right.",
+  "description": "Minimalist interactive fashion landing page showcasing the official Google Merch Men's / Unisex apparel collection on an interactive hanging rack.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-g-blue: #4285f4;
+  --color-g-red: #ea4335;
+  --color-g-yellow: #fbbc05;
+  --color-g-green: #34a853;
+}
+
+.google-ribbon {
+  background: linear-gradient(
+    90deg,
+    #4285f4 0%,
+    #4285f4 25%,
+    #ea4335 25%,
+    #ea4335 50%,
+    #fbbc05 50%,
+    #fbbc05 75%,
+    #34a853 75%,
+    #34a853 100%
+  );
+}
+
+.google-gradient-bar {
+  background: linear-gradient(90deg, #4285f4 0%, #ea4335 35%, #fbbc05 68%, #34a853 100%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #141414;
+  }
+
+  body {
+    background-color: #ffffff;
+  }
+
+  .font-serif-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Transparent studio cutout PNGs: lightweight single-pass alpha shadow for silky 60fps panning */
+.garment-cutout {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 6px 9px rgba(17, 17, 17, 0.065));
+}
+
+.garment-cutout-light {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 6px 10px rgba(17, 17, 17, 0.105));
+}
+
+/* Backward compatibility for existing grid/cart image classes */
+.garment-blend {
+  mix-blend-mode: normal;
+}
+.garment-blend-light {
+  mix-blend-mode: normal;
+}
+
+/* Brushed cylindrical steel clothing rail */
+.steel-rail-rod {
+  background: linear-gradient(
+    180deg,
+    #6c7078 0%,
+    #bfc3ca 18%,
+    #ffffff 36%,
+    #dcdfe4 56%,
+    #888c94 82%,
+    #4c4f56 100%
+  );
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.12),
+    0 7px 14px -6px rgba(0, 0, 0, 0.14);
+}
+
+/* Horizontal mobile rail scrollbar */
+.rack-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+.rack-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rack-scroll::-webkit-scrollbar-thumb {
+  background: #e5e5e5;
+  border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rack-motion {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes liftFromRail {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cordDrop {
+  from {
+    opacity: 0;
+    transform: scaleY(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes drawerIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out forwards;
+}
+
+.animate-slide-up-soft {
+  animation: slideUpSoft 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-lift-in {
+  animation: liftFromRail 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-cord-drop {
+  transform-origin: top center;
+  animation: cordDrop 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-drawer-in {
+  animation: drawerIn 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Continuous organic breeze pendulum sway pivoted strictly at the hook-on-rod contact point */
+@keyframes ambientSway {
+  0%, 100% {
+    transform: rotateZ(calc(var(--sway-amp, 1.6deg) * -1));
+  }
+  50% {
+    transform: rotateZ(var(--sway-amp, 1.6deg));
+  }
+}
+
+/* Subtle lighter flutter on cardstock price tags hanging from a thread */
+@keyframes tagFlutter {
+  0%, 100% {
+    transform: rotateZ(calc(var(--tag-amp, 4deg) * -1));
+  }
+  50% {
+    transform: rotateZ(var(--tag-amp, 4deg));
+  }
+}
+
+.animate-ambient-sway {
+  animation: ambientSway var(--sway-dur, 4.6s) ease-in-out var(--sway-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.animate-tag-flutter {
+  animation: tagFlutter var(--tag-dur, 3.1s) ease-in-out var(--tag-delay, 0s) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-sway,
+  .animate-tag-flutter {
+    animation: none !important;
+  }
+}
+
